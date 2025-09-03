@@ -7,16 +7,22 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
 # Load iris dataset
+
+
+
+import dagshub
+dagshub.init(repo_owner='VanshGupta1905', repo_name='mlflow-dagshub-tracking', mlflow=True)
+
+
+# MLflow experiment tracking
+mlflow.set_tracking_uri("https://dagshub.com/VanshGupta1905/mlflow-dagshub-tracking.mlflow")
+mlflow.set_experiment("iris-classification-demo")
 iris = datasets.load_iris()
 X = iris.data
 y = iris.target
 
 # Split data
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-# MLflow experiment tracking
-mlflow.set_experiment("iris-classification-demo")
-
 with mlflow.start_run():
     # Parameters
     n_estimators = 70
